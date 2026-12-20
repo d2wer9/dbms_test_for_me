@@ -1,0 +1,69 @@
+:root{--bg:#fff;--paper:#fff;--ink:#111;--line:#bbb;--side:#3d3d3d;--teal:#0a857d;color-scheme:light}
+:root[data-theme=dark]{--teal:#0a857d;--bg:#1e1e1e;--paper:#262626;--ink:#e8e8e8;--line:#4a4a4a;--side:#121212;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:760px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 "Cascadia Mono",Consolas,monospace}
+h1{font:700 clamp(26px,6vw,40px)/1.15 "Cascadia Mono",Consolas,monospace;margin:28px 0 6px}
+nav{display:flex;gap:20px;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--ink);font-weight:700}
+#bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:12px 0 16px}
+#line{position:absolute;left:0;bottom:4px;height:4px;background:var(--ink)}
+button{font:inherit;cursor:pointer}
+#reset{background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:8px 18px}
+section{background:var(--paper);border-left:4px solid var(--ink);border-radius:4px 10px 10px 4px;padding:18px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px}
+.answer{display:block;width:100%;text-align:left;background:none;color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-top:8px}
+.answer:enabled:hover{border-color:var(--ink)}
+.answer:disabled{cursor:default}
+.answer.good{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.answer.bad{background:#000;color:#fff;border-color:#000;animation:shake .35s}
+:root[data-theme=dark] .answer.good{background:var(--teal);color:#fff;border-color:#2ec4b6}
+:root[data-theme=dark] .answer.bad{background:#fff;color:#000;border-color:#fff}
+.answer.good::after{content:" ✓"}
+.answer.bad::after{content:" ✗"}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#result{font:700 24px "Cascadia Mono",Consolas,monospace;text-align:center}
+nav{flex-wrap:wrap;align-items:center;column-gap:18px}
+.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:6px;padding:8px 16px;transition:transform .15s,opacity .2s}
+#theme{margin-left:auto}
+.btn:active,.answer:enabled:active{transform:scale(.97)}
+body,section,.btn{transition:background-color .35s,color .35s,border-color .35s,transform .15s}
+.answer{transition:background-color .3s,color .3s,border-color .3s,transform .15s}
+section{border:1px solid var(--line);border-left:4px solid var(--ink);animation:in .45s ease both}
+body{animation:fade .4s}
+#line{transition:width .4s}
+#quiz{transition:opacity .3s,transform .3s}
+#quiz.out{opacity:0;transform:translateY(12px)}
+summary{font:700 22px "Cascadia Mono",Consolas,monospace;cursor:pointer;margin:20px 0 14px}
+details section p{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fold{overflow:hidden}
+html{background:var(--side);transition:background-color .35s}
+body{max-width:820px;min-height:100vh;padding:16px 30px;overflow-wrap:break-word}
+@media(max-width:600px){
+body{padding:8px 12px;font-size:15px}
+nav{column-gap:14px}
+#theme{order:-1;width:100%;margin:0 0 4px}
+h1{font-size:23px;margin-top:18px}
+h2{font-size:16px}
+section{padding:12px}
+.answer{padding:12px 10px}
+#bar{font-size:13px}
+#result{font-size:19px}
+summary{font-size:18px}
+}
+details section .note{margin-top:8px;font-size:14px;opacity:.75}
+.tag{font-size:14px;opacity:.7;margin:0 0 4px}
+
+.brand{font-weight:700;padding:10px 0;margin-right:auto;letter-spacing:.5px}
+.brand::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);margin-right:8px}
+nav #theme{margin-left:0}
+details section .ans{font-weight:700;margin-bottom:6px}
+details section .ans::before{content:"Ответ: ";color:var(--teal)}
+:root[data-theme=dark] details section .ans::before{color:#2ec4b6}
+@media(max-width:600px){.brand{width:100%;margin:0;padding:6px 0 0}}
+body[data-page=explain] details section .note{font-size:15px;opacity:1;margin-top:10px}
+body[data-page=explain] details section .note::before{content:"Пояснение: ";font-weight:700}
